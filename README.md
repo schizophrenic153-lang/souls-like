@@ -146,4 +146,4 @@ Before pushing, verify in Codespaces:
 | Export fails | Verify `export_presets.cfg` exists locally |
 | Game crashes on GT 710 | Check `project.godot` has `rendering_method="mobile"` |
 | No lock-on | Ensure enemies in "enemies" group, player in "player" group |
-| Stamina not draining | Check Stats node attached to Player |
+| Stamina not draining | Check Stats node attached to Player |"# test" 
