@@ -1,0 +1,25 @@
+# Godot
+.godot/
+*.uid
+*.import
+*.translation
+export_presets.cfg
+
+# Builds
+builds/
+*.exe
+*.pck
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log

@@ -1,0 +1,55 @@
+name: Export Windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version tag (e.g., v0.1.0)'
+        required: false
+        type: string
+
+jobs:
+  export:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: firebelley/godot-export@v6
+        with:
+          godot_version: 4.3
+          export_name: "Windows Desktop"
+          export_dir: builds/windows
+          relative_project_path: .
+          cache: true
+          cache_key: godot-export-${{ hashFiles('**/*.gd', '**/*.tscn', '**/*.tres', 'export_presets.cfg') }}
+
+      - name: Verify build exists
+        run: |
+          ls -la builds/windows/
+          test -f builds/windows/game.exe && echo "Build successful" || exit 1
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: builds/windows/
+          retention-days: 30
+          compression-level: 6
+
+      - name: Create Release
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/') || github.event.inputs.version != ''
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ github.event.inputs.version || github.ref_name }}
+          name: Release ${{ github.event.inputs.version || github.ref_name }}
+          draft: false
+          prerelease: false
+          files: builds/windows/**
+          generate_release_notes: true

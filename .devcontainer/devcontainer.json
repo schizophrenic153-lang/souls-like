@@ -1,0 +1,25 @@
+{
+  "name": "Godot 4.3",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "godot.godot-gdscript-support",
+        "vscode-icons-team.vscode-icons"
+      ],
+      "settings": {
+        "files.associations": {
+          "*.gd": "gdscript"
+        },
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true
+      }
+    }
+  },
+  "forwardPorts": [6007, 6008],
+  "remoteUser": "vscode"
+}

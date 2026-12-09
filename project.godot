@@ -1,0 +1,57 @@
+; Engine configuration for Dark Souls-like on GT 710 / Intel UHD 620
+; Target: 720p @ 30fps on integrated graphics
+
+[application]
+config/name="SoulsLike"
+config/icon="res://assets/icon.png"
+run/main_scene="res://scenes/main/main.tscn"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/resizable=true
+window/mode=2
+window/vsync_mode=1
+
+[rendering]
+rendering_device/rendering_method="mobile"
+rendering/quality/shadows/enabled=false
+rendering/quality/shadow_atlas/size=0
+rendering/limits/rendering/max_renderable_lights=8
+rendering/limits/rendering/max_renderable_elements=5000
+rendering/limits/rendering/max_renderable_reflection_probes=0
+rendering/limits/rendering/max_renderable_decal_atlas_size=0
+rendering/limits/rendering/max_renderable_lightmap_size=1024
+rendering/quality/filters/bilinear=true
+rendering/quality/filters/trilinear=false
+rendering/quality/filters/anisotropic=0
+rendering/environment/defaults/default_clear_color=Color(0.05, 0.05, 0.05, 1)
+
+[rendering.3d]
+rendering/3d/default_environment/enabled=true
+
+[physics]
+physics/3d/solver_iterations=4
+physics/common/physics_fps=30
+
+[input]
+devices/pointing/touchscreen/emulate_touch_from_mouse=true
+
+[autoload]
+Combat="*res://scripts/autoload/combat.gd"
+Stats="*res://scripts/autoload/stats.gd"
+SaveSystem="*res://scripts/autoload/save_system.gd"
+CameraManager="*res://scripts/autoload/camera_manager.gd"
+InputManager="*res://scripts/autoload/input_manager.gd"
+AudioManager="*res://scripts/autoload/audio_manager.gd"
+
+[debug]
+settings/stdout/print_fps=true
+settings/profiler/max_functions=1000
+
+[editor]
+interface/theme/base_color=Color(0.18, 0.18, 0.18)
+interface/theme/accent_color=Color(0.85, 0.35, 0.15)
+
+[physics.3d]
+physics/3d/sync_motion_callbacks=false

@@ -1,0 +1,54 @@
+[gd_scene load_steps=3 format=3 uid="//uid/main"]
+
+[ext_resource type="Script" path="res://scripts/autoload/combat.gd" id="1_combat"]
+[ext_resource type="Script" path="res://scripts/autoload/stats.gd" id="2_stats"]
+[ext_resource type="Script" path="res://scripts/autoload/save_system.gd" id="3_save"]
+[ext_resource type="Script" path="res://scripts/autoload/camera_manager.gd" id="4_camera"]
+[ext_resource type="Script" path="res://scripts/autoload/input_manager.gd" id="5_input"]
+[ext_resource type="Script" path="res://scripts/autoload/audio_manager.gd" id="6_audio"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7_player"]
+
+[node name="Main" type="Node3D"]
+scene_parent = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = Environment {
+	background_mode = 2
+	background_color = Color(0.05, 0.05, 0.05)
+	ambient_light_color = Color(0.3, 0.3, 0.35)
+	ambient_light_energy = 0.5
+}
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 10, 0)
+light_color = Color(1, 0.95, 0.9)
+light_energy = 1.5
+light_size = 0.1
+light_shadow_enabled = false
+
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = BoxShape3D {
+	size = Vector3(50, 1, 50)
+}
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = PlaneMesh {
+	size = Vector2(50, 50)
+	subdivide_width = 10
+	subdivide_depth = 10
+}
+material_override = StandardMaterial3D {
+	albedo_color = Color(0.2, 0.2, 0.2)
+	roughness = 0.9
+}
+
+[node name="PlayerInstance" type="Node3D" parent="."]
+instance = ExtResource("7_player")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="EnemySpawner" type="Node3D" parent="."]
+script = ExtResource("1_enemy_spawner")
